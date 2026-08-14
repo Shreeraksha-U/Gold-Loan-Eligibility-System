@@ -1,6 +1,21 @@
 # Gold-Loan-Eligibility-System
 A Java, PostgreSQL based eligibility checker based on gold rate and purity with Admin and User module.
 
+User Roles :
+Customer
+Loan Officer (Admin)
+
+Customer Features :
+Register/Login
+Enter gold details
+Check loan eligibility
+View application status
+
+Admin Features:
+View applications
+Approve/Reject loans
+View customer details
+
 Admin can access all the details regarding the Loan Applicants and approve or reject the applications.
 
 User can apply for loan by specifying the quantity of gold to pledge.
