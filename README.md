@@ -20,4 +20,4 @@ Admin can access all the details regarding the Loan Applicants and approve or re
 
 User can apply for loan by specifying the quantity of gold to pledge.
 
-
+Real time gold rates fetched through APIs
