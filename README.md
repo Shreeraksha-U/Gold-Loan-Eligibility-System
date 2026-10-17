@@ -6,7 +6,7 @@ Gold quantity can be used to check the current market rates and check eligibilit
 User Roles :
 Customer
 Loan Officer (Admin)
-
+,,,
 Customer Features :
 Register/Login
 Enter gold details
