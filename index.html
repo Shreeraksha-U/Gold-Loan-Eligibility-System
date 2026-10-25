@@ -1,14 +1,151 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gold Loan Eligibility</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <title>GoldSecure | Customer</title>
 </head>
-<body>
-<h1>Gold Loan Eligibility System</h1>
-    <h3>Check if you are eligible or not!</h3>
-    <script src="script.js"></script>
+<body class="bg-slate-50 text-slate-800">
+
+  <header class="bg-slate-900 text-white px-6 py-5">
+    <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-4">
+      <h1 class="text-2xl font-bold text-amber-400">GoldSecure</h1>
+      <nav class="flex gap-5 text-sm">
+        <a href="index.html" class="text-amber-300">Dashboard</a>
+        <a href="#eligibility" class="hover:text-amber-300">Check Eligibility</a>
+        <a href="#applications" class="hover:text-amber-300">Applications</a>
+        <a href="login.html" class="hover:text-amber-300">Login</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto p-6 space-y-8">
+    <section>
+      <p class="text-sm text-slate-500">CUSTOMER PORTAL</p>
+      <h2 class="text-3xl font-bold mt-2">Welcome back!</h2>
+      <p class="text-slate-500 mt-2">Check your gold loan eligibility and track applications.</p>
+    </section>
+
+    <section class="bg-slate-900 text-white rounded-2xl p-8">
+      <p class="text-amber-300 font-semibold">Today's Gold Rate</p>
+      <h3 class="text-4xl font-bold mt-3">₹11,000 <span class="text-lg font-normal">/ gram</span></h3>
+      <p class="text-slate-400 text-sm mt-3">Illustrative 22K rate. Not a live market price.</p>
+    </section>
+
+    <section class="grid md:grid-cols-2 gap-6">
+      <div id="eligibility" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <h3 class="text-xl font-bold">Check Loan Eligibility</h3>
+
+        <form id="loanForm" class="space-y-4 mt-5">
+          <div>
+            <label for="purity" class="block text-sm font-medium mb-2">Gold Purity</label>
+            <select id="purity" class="w-full border rounded-lg p-3" required>
+              <option value="18">18 Karat</option>
+              <option value="22" selected>22 Karat</option>
+              <option value="24">24 Karat</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="weight" class="block text-sm font-medium mb-2">Gold Weight (grams)</label>
+            <input id="weight" type="number" min="0.1" step="0.1"
+              class="w-full border rounded-lg p-3" placeholder="Enter weight" required>
+          </div>
+
+          <div>
+            <label for="requested" class="block text-sm font-medium mb-2">Requested Loan (₹)</label>
+            <input id="requested" type="number" min="1" step="1"
+              class="w-full border rounded-lg p-3" placeholder="Enter loan amount" required>
+          </div>
+
+          <button class="w-full bg-amber-400 hover:bg-amber-500 text-slate-900 font-bold p-3 rounded-lg">
+            Calculate Eligibility
+          </button>
+        </form>
+
+        <div id="result" class="hidden mt-5 bg-amber-50 border border-amber-200 p-4 rounded-lg" aria-live="polite">
+          <p class="text-sm text-slate-600">Estimated maximum loan</p>
+          <h4 id="estimate" class="text-2xl font-bold mt-2"></h4>
+          <p id="message" class="text-sm mt-2"></p>
+          <button id="applyBtn" type="button"
+            class="hidden mt-4 bg-slate-900 text-white px-5 py-3 rounded-lg">
+            Apply for Loan
+          </button>
+        </div>
+      </div>
+
+      <div id="applications" class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+        <h3 class="text-xl font-bold">My Applications</h3>
+
+        <div class="mt-5 flex justify-between items-center border-b pb-4">
+          <div>
+            <p class="font-semibold">GL-1001</p>
+            <p class="text-sm text-slate-500 mt-1">Gold loan application</p>
+          </div>
+          <span class="bg-amber-100 text-amber-800 text-xs px-3 py-2 rounded-full">Pending</span>
+        </div>
+
+        <div class="mt-4 flex justify-between items-center border-b pb-4">
+          <div>
+            <p class="font-semibold">GL-1002</p>
+            <p class="text-sm text-slate-500 mt-1">Gold loan application</p>
+          </div>
+          <span class="bg-green-100 text-green-800 text-xs px-3 py-2 rounded-full">Approved</span>
+        </div>
+
+        <p class="text-xs text-slate-400 mt-4">Sample records for UI demonstration.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="text-center text-sm text-slate-500 py-6">
+    GoldSecure · Gold Loan Eligibility System
+  </footer>
+
+  <script>
+    const goldRate = 11000; // Sample 22K rate per gram
+    const lendingPercentage = 0.75; // Demo assumption only
+
+    const form = document.getElementById("loanForm");
+    const result = document.getElementById("result");
+    const applyBtn = document.getElementById("applyBtn");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const purity = Number(document.getElementById("purity").value);
+      const weight = Number(document.getElementById("weight").value);
+      const requested = Number(document.getElementById("requested").value);
+
+      if (!Number.isFinite(weight) || weight <= 0 ||
+          !Number.isFinite(requested) || requested <= 0) {
+        alert("Enter valid weight and loan amount.");
+        return;
+      }
+
+      // Simplified estimate; actual lender valuation rules may differ.
+      const goldValue = weight * goldRate * (purity / 22);
+      const maxLoan = goldValue * lendingPercentage;
+
+      document.getElementById("estimate").textContent =
+        maxLoan.toLocaleString("en-IN", {
+          style: "currency", currency: "INR", maximumFractionDigits: 0
+        });
+
+      const eligible = requested <= maxLoan;
+      document.getElementById("message").textContent = eligible
+        ? "Your requested amount is within the illustrative estimate. Final approval requires verification."
+        : "Your requested amount exceeds the illustrative estimate. Try a lower amount.";
+
+      applyBtn.classList.toggle("hidden", !eligible);
+      result.classList.remove("hidden");
+    });
+
+    applyBtn.addEventListener("click", function () {
+      alert("Application submission will be connected to the Java backend later.");
+    });
+  </script>
 </body>
 </html>
