@@ -1,4 +1,4 @@
-const goldRate = 11000; // Sample 22K rate per gram
+const goldRate = 11,700; // Sample 22K rate per gram
     const lendingPercentage = 0.75; // Demo assumption only
 
     const form = document.getElementById("loanForm");
