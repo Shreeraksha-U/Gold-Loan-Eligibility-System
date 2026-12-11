@@ -5,7 +5,7 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class DBConnection {
-    private static final String URL = "jdbc:postgresql://localhost:5432/gold_loan_db";
+    private static final String URL = "";
     private static final String USER = "postgres"; // Change to your PG username
     private static final String PASS = "password"; // Change to your PG password
 
