@@ -1,0 +1,51 @@
+# Compiled Java & build artifacts
+*.class
+*.jar
+*.war
+*.ear
+target/
+build/
+out/
+
+# Maven / Gradle
+.mvn/
+!mvn-wrapper.properties
+.gradle/
+
+# Servlet / Tomcat / GlassFish / Payara local runtimes
+logs/
+*.log
+temp/
+tmp/
+work/
+Catalina/
+
+# IDEs & Editors
+.idea/
+*.iml
+.project
+.classpath
+.settings/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Environment & secrets 
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-secret.properties
+config/db.properties
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Uploads / local dumps / exports
+*.sql.dump
+*.bak
+uploads/
