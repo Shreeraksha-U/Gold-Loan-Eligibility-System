@@ -44,6 +44,7 @@ config/db.properties
 .DS_Store
 Thumbs.db
 desktop.ini
+*.db
 
 # Uploads / local dumps / exports
 *.sql.dump
