@@ -62,7 +62,18 @@ public class RateUpdateServlet extends HttpServlet {
                         int loanId = rs.getInt("loan_id");
                         BigDecimal weight = rs.getBigDecimal("net_weight_grams");
                         BigDecimal principal = rs.getBigDecimal("principal_amount");
-
+                       
+                    var eval = mtmService.evaluate(weight, newRate, principal, ltvCap);
+                        if (eval.breach()) {
+                            try (PreparedStatement alertStmt = conn.prepareStatement(upsertAlertSql)) {
+                                alertStmt.setInt(1, loanId);
+                                alertStmt.setBigDecimal(2, newRate);
+                                alertStmt.setBigDecimal(3, eval.collateralValue());
+                                alertStmt.setBigDecimal(4, eval.currentLtv());
+                                alertStmt.setBigDecimal(5, ltvCap);
+                                alertStmt.setBigDecimal(6, eval.shortfallAmount());
+                                alertStmt.executeUpdate();
+                            }
                         
                         }
                     }
